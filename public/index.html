@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEA Property Video Generator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>GEA Property Video Generator</h1>
+    <p class="tagline">Create stunning property videos in seconds</p>
+  </header>
+
+  <main class="app-container">
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="social">Social Post</button>
+      <button class="tab-btn" data-tab="walkthrough">Property Walkthrough</button>
+    </nav>
+
+    <!-- Social Post Tab -->
+    <section id="tab-social" class="tab-panel active">
+      <div class="card">
+        <h2>Upload Images</h2>
+        <div class="dropzone" id="social-dropzone">
+          <div class="dropzone-content">
+            <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 16V4m0 0L8 8m4-4l4 4"/>
+              <path d="M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/>
+            </svg>
+            <p>Drag & drop images here</p>
+            <span class="dropzone-hint">or click to browse (select multiple)</span>
+          </div>
+          <input type="file" id="social-file-input" accept="image/*" multiple hidden>
+        </div>
+        <div class="thumbnails-grid" id="social-thumbnails"></div>
+      </div>
+
+      <div class="card">
+        <h2>Video Settings</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="social-format">Format</label>
+            <select id="social-format">
+              <option value="instagram-square">Instagram Square (1080x1080)</option>
+              <option value="tiktok-vertical">TikTok / Reels (1080x1920)</option>
+              <option value="landscape">Landscape (1920x1080)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="social-duration">Duration</label>
+            <select id="social-duration">
+              <option value="3">3 seconds</option>
+              <option value="6" selected>6 seconds</option>
+              <option value="10">10 seconds</option>
+              <option value="15">15 seconds</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="social-kenburns">Ken Burns Style</label>
+            <select id="social-kenburns">
+              <option value="zoom-in">Zoom In</option>
+              <option value="zoom-out">Zoom Out</option>
+              <option value="pan-left">Pan Left</option>
+              <option value="pan-right">Pan Right</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="social-music">Background Music</label>
+            <select id="social-music">
+              <option value="">None</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Text Overlays</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="social-address">Address</label>
+            <input type="text" id="social-address" placeholder="123 Main Street, Sydney">
+          </div>
+          <div class="form-group">
+            <label for="social-price">Price</label>
+            <input type="text" id="social-price" placeholder="$1,250,000">
+          </div>
+          <div class="form-group">
+            <label for="social-agent">Agent Name</label>
+            <input type="text" id="social-agent" placeholder="John Smith">
+          </div>
+        </div>
+      </div>
+
+      <button class="generate-btn" id="social-generate-btn">Generate Video</button>
+    </section>
+
+    <!-- Walkthrough Tab -->
+    <section id="tab-walkthrough" class="tab-panel">
+      <div class="card">
+        <h2>Upload Images</h2>
+        <div class="dropzone" id="walkthrough-dropzone">
+          <div class="dropzone-content">
+            <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 16V4m0 0L8 8m4-4l4 4"/>
+              <path d="M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/>
+            </svg>
+            <p>Drag & drop multiple images here</p>
+            <span class="dropzone-hint">or click to browse</span>
+          </div>
+          <input type="file" id="walkthrough-file-input" accept="image/*" multiple hidden>
+        </div>
+        <div class="thumbnails-grid" id="walkthrough-thumbnails"></div>
+      </div>
+
+      <div class="card">
+        <h2>Video Settings</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="walkthrough-format">Format</label>
+            <select id="walkthrough-format">
+              <option value="instagram-square">Instagram Square (1080x1080)</option>
+              <option value="tiktok-vertical">TikTok / Reels (1080x1920)</option>
+              <option value="landscape">Landscape (1920x1080)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="walkthrough-duration">Duration per Image</label>
+            <select id="walkthrough-duration">
+              <option value="3">3 seconds</option>
+              <option value="4" selected>4 seconds</option>
+              <option value="5">5 seconds</option>
+              <option value="6">6 seconds</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="walkthrough-transition">Transition Style</label>
+            <select id="walkthrough-transition">
+              <option value="fade">Fade</option>
+              <option value="slideright">Slide Right</option>
+              <option value="slideleft">Slide Left</option>
+              <option value="circlecrop">Circle Crop</option>
+              <option value="dissolve">Dissolve</option>
+              <option value="wipeleft">Wipe Left</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="walkthrough-transition-duration">Transition Duration</label>
+            <select id="walkthrough-transition-duration">
+              <option value="0.5">0.5 seconds</option>
+              <option value="1" selected>1 second</option>
+              <option value="1.5">1.5 seconds</option>
+              <option value="2">2 seconds</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="walkthrough-music">Background Music</label>
+            <select id="walkthrough-music">
+              <option value="">None</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Text Overlays</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="walkthrough-address">Address</label>
+            <input type="text" id="walkthrough-address" placeholder="123 Main Street, Sydney">
+          </div>
+          <div class="form-group">
+            <label for="walkthrough-price">Price</label>
+            <input type="text" id="walkthrough-price" placeholder="$1,250,000">
+          </div>
+          <div class="form-group">
+            <label for="walkthrough-agent">Agent Name</label>
+            <input type="text" id="walkthrough-agent" placeholder="John Smith">
+          </div>
+        </div>
+      </div>
+
+      <button class="generate-btn" id="walkthrough-generate-btn">Generate Video</button>
+    </section>
+
+    <!-- Output Area -->
+    <section class="output-area" id="output-area" hidden>
+      <div class="card">
+        <div class="progress-container" id="progress-container" hidden>
+          <p class="progress-label" id="progress-label">Generating video...</p>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-percent" id="progress-percent">0%</span>
+        </div>
+
+        <div class="error-message" id="error-message" hidden></div>
+
+        <div class="video-output" id="video-output" hidden>
+          <video id="video-player" controls></video>
+          <a class="download-btn" id="download-btn" download>Download Video</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
